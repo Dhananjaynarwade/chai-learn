@@ -59,7 +59,7 @@ jobs:
             # with bins symlinked into /usr/bin too — so a plain PATH
             # usually finds them. Kept explicit here so a future switch
             # back to a per-user install doesn't silently break this.
-            export PATH="/usr/bin:$PATH"
+            export PATH="$HOME/.local/share/pnpm/bin:/usr/bin:$PATH"
             command -v node >/dev/null || { echo "::error::node not on PATH"; exit 1; }
             command -v pnpm >/dev/null || { echo "::error::pnpm not on PATH"; exit 1; }
             command -v pm2  >/dev/null || { echo "::error::pm2 not on PATH"; exit 1; }
@@ -80,8 +80,8 @@ jobs:
             # `pm2 reload` does a zero-downtime rolling restart (vs
             # `systemctl restart`'s brief drop) — this is the concrete
             # payoff called out in the PM2 bonus chapter.
-            sudo -u yntp -H pm2 reload backend
-            sudo -u yntp -H pm2 reload frontend
+            pm2 reload backend
+            pm2 reload frontend
 
             # ---- Verify (the SSR server needs a few seconds to come up) ----
             for i in $(seq 1 10); do
